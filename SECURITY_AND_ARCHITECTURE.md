@@ -50,6 +50,11 @@ The application strictly enforces separation of concerns across four layers:
 2. If the token is active and unexpired: marks it `revoked_at = UTC_TIMESTAMP(3)`, `revoke_reason = 'rotated'`, links `replaced_by_id`, and inserts a new token in the same `family_id`.
 3. If an **already-rotated** token (`revoke_reason = 'rotated'`) is presented again, this indicates potential token theft (either the attacker or legitimate user replayed a superseded token). The service **immediately revokes every token in that `family_id`** with `revoke_reason = 'reuse_detected'`, commits the revocation to MySQL, clears the cookie, and returns `401 Unauthorized`.
 
+### Logout & Stateless Access Token Trade-off
+- `POST /api/auth/logout` revokes the current refresh-token session row (`revoke_reason = 'logout'`) and clears the `refreshToken` cookie.
+- `POST /api/auth/logout-all` revokes every active refresh-token row for the authenticated user (`revoke_reason = 'logout_all'`) and clears the cookie.
+- **Design Trade-off:** `accessToken` is a stateless, short-lived JWT (`15m` TTL by default) rather than a database-checked token on every request. This avoids a DB lookup on every authenticated API call while bounding exposure to the short TTL; after `/logout` or `/logout-all`, no new access tokens can be minted via `/refresh`, and any already-issued access tokens expire naturally within `JWT_ACCESS_TTL`. If immediate per-request access-token revocation is required in a higher-security deployment, a Redis `jti` denylist can be checked inside `requireAuth`.
+
 ---
 
 ## 4. Threat Model & Mitigations

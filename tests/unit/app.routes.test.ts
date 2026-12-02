@@ -55,4 +55,12 @@ describe('Express app routing & security middlewares', () => {
     expect(res.status).toBe(401);
     expect(res.body.code).toBe('MISSING_REFRESH_TOKEN');
   });
+
+  it('rejects disallowed CORS origins with 403 CORS_ORIGIN_FORBIDDEN', async () => {
+    const res = await request(app)
+      .get('/api/health')
+      .set('Origin', 'https://evil.example.com');
+    expect(res.status).toBe(403);
+    expect(res.body.code).toBe('CORS_ORIGIN_FORBIDDEN');
+  });
 });

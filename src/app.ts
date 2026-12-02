@@ -7,6 +7,7 @@ import { errorHandler, notFoundHandler } from './middlewares/error.middleware.js
 import { globalRateLimiter } from './middlewares/rateLimiter.middleware.js';
 import { requestLogger } from './middlewares/requestLogger.middleware.js';
 import { apiRouter } from './routes/index.js';
+import { AppError } from './utils/AppError.js';
 
 export function createApp() {
   const app = express();
@@ -38,7 +39,7 @@ export function createApp() {
           callback(null, true);
           return;
         }
-        callback(new Error('Origin not allowed by CORS'));
+        callback(AppError.forbidden('Origin not allowed by CORS', 'CORS_ORIGIN_FORBIDDEN'));
       },
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
