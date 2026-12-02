@@ -26,7 +26,7 @@ describe('Express app routing & security middlewares', () => {
   it('returns 400 VALIDATION_ERROR on weak password registration', async () => {
     const res = await request(app)
       .post('/api/auth/register')
-      .send({ email: 'alice@example.com', password: 'short' });
+      .send({ email: 'user1@example.com', password: 'short' });
     expect(res.status).toBe(400);
     expect(res.body.code).toBe('VALIDATION_ERROR');
   });

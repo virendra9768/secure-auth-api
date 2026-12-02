@@ -20,7 +20,7 @@ describe('twoFactorService', () => {
     let storedPendingEncrypted = '';
     const baseUser = {
       id: 'user-2fa-1',
-      email: 'alice@example.com',
+      email: 'user1@example.com',
       passwordHash: 'hash',
       totpEnabled: false,
       totpSecretEncrypted: null,
@@ -71,7 +71,7 @@ describe('twoFactorService', () => {
     const secret = new OTPAuth.Secret({ size: 20 });
     const totp = new OTPAuth.TOTP({
       issuer: 'SecureAuthAPI',
-      label: 'alice@example.com',
+      label: 'user1@example.com',
       algorithm: 'SHA1',
       digits: 6,
       period: 30,
@@ -94,7 +94,7 @@ describe('twoFactorService', () => {
 
     vi.spyOn(userRepository, 'findByIdForUpdate').mockResolvedValue({
       id: 'user-1',
-      email: 'alice@example.com',
+      email: 'user1@example.com',
       passwordHash: 'hash',
       totpEnabled: true,
       totpSecretEncrypted: encryptedSecret,

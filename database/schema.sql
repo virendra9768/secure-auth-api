@@ -1,6 +1,4 @@
--- =============================================================================
 -- Secure Auth API - MySQL 8.x Schema
--- =============================================================================
 
 CREATE DATABASE IF NOT EXISTS `secure_auth_api`
   CHARACTER SET utf8mb4
@@ -8,9 +6,7 @@ CREATE DATABASE IF NOT EXISTS `secure_auth_api`
 
 USE `secure_auth_api`;
 
--- -----------------------------------------------------------------------------
--- Users Table
--- -----------------------------------------------------------------------------
+-- Users
 CREATE TABLE IF NOT EXISTS `users` (
   `id` CHAR(36) NOT NULL,
   `email` VARCHAR(255) NOT NULL,
@@ -26,9 +22,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   UNIQUE KEY `uq_users_email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- -----------------------------------------------------------------------------
--- Refresh Tokens / Sessions Table (Supports Rotation & Reuse Detection)
--- -----------------------------------------------------------------------------
+-- Refresh tokens and active sessions (supports rotation and reuse detection)
 CREATE TABLE IF NOT EXISTS `refresh_tokens` (
   `id` CHAR(36) NOT NULL,
   `user_id` CHAR(36) NOT NULL,
@@ -51,9 +45,7 @@ CREATE TABLE IF NOT EXISTS `refresh_tokens` (
     ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- -----------------------------------------------------------------------------
--- MFA Challenges Table (Single-Use Short-Lived 2FA Login Tokens)
--- -----------------------------------------------------------------------------
+-- Single-use short-lived 2FA login challenges
 CREATE TABLE IF NOT EXISTS `mfa_challenges` (
   `id` CHAR(36) NOT NULL,
   `user_id` CHAR(36) NOT NULL,
@@ -71,9 +63,7 @@ CREATE TABLE IF NOT EXISTS `mfa_challenges` (
     ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- -----------------------------------------------------------------------------
--- 2FA Backup Recovery Codes (HMAC-SHA256 Hashed, Single-Use)
--- -----------------------------------------------------------------------------
+-- Single-use 2FA backup recovery codes (HMAC-SHA256 hashed)
 CREATE TABLE IF NOT EXISTS `backup_codes` (
   `id` CHAR(36) NOT NULL,
   `user_id` CHAR(36) NOT NULL,

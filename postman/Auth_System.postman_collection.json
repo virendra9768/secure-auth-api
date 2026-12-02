@@ -1,8 +1,8 @@
 {
   "info": {
     "_postman_id": "a7f2b9c4-41d0-4f7a-9b93-2c7e8d6a1f01",
-    "name": "Secure Auth API (Node.js + TS + MySQL + 2FA)",
-    "description": "Production-grade REST API Authentication System featuring Argon2id password hashing, jose JWT Access Tokens, HttpOnly Refresh Token Rotation with Reuse Detection, and AES-256-GCM encrypted TOTP 2FA.",
+    "name": "Secure Auth API",
+    "description": "REST API authentication collection: register, login, TOTP 2FA, refresh token rotation, and logout.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -23,12 +23,12 @@
     },
     {
       "key": "testEmail",
-      "value": "alice@example.com",
+      "value": "user1@example.com",
       "type": "string"
     },
     {
       "key": "testPassword",
-      "value": "Str0ng!Pass#2026",
+      "value": "TestPass!9042#",
       "type": "string"
     },
     {

@@ -55,7 +55,7 @@ describe('tokenService', () => {
 
     vi.spyOn(userRepository, 'findById').mockResolvedValue({
       id: 'user-1',
-      email: 'alice@example.com',
+      email: 'user1@example.com',
       passwordHash: 'hash',
       totpEnabled: false,
       totpSecretEncrypted: null,

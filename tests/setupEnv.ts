@@ -19,7 +19,7 @@ process.env.JWT_ISSUER ??= 'secure-auth-api';
 process.env.JWT_AUDIENCE ??= 'secure-auth-api-clients';
 process.env.REFRESH_TOKEN_TTL_DAYS ??= '7';
 process.env.TOTP_ENCRYPTION_KEY ??=
-  '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
+  '4b9e2c1a8f703d5e6a9c0b2f4d8e1a375c6b9d0e2f4a8c1b3d5e7f9012a4c6e8';
 process.env.BACKUP_CODE_PEPPER ??=
   'test_backup_code_pepper_with_at_least_32_characters_entropy';
 process.env.TOTP_ISSUER ??= 'SecureAuthAPI';

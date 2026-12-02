@@ -8,14 +8,14 @@ import {
 describe('auth.validator', () => {
   it('normalizes valid email and enforces strong password policy on register', () => {
     const valid = registerSchema.body.parse({
-      email: '  Alice@Example.COM ',
-      password: 'Str0ng!Password#2026',
+      email: '  TestUser@Example.COM ',
+      password: 'TestPass!9042#ab',
     });
-    expect(valid.email).toBe('alice@example.com');
+    expect(valid.email).toBe('testuser@example.com');
 
     expect(() =>
       registerSchema.body.parse({
-        email: 'alice@example.com',
+        email: 'testuser@example.com',
         password: 'weakpassword',
       }),
     ).toThrow();
