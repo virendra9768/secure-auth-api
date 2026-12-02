@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
-      MYSQL_DATABASE: secure_auth
+      MYSQL_DATABASE: secure_auth_api
       MYSQL_USER: appuser
       MYSQL_PASSWORD: apppassword
     ports:

@@ -24,6 +24,14 @@ const envSchema = z
     DB_PASSWORD: z.string(),
     DB_NAME: z.string().min(1),
     DB_CONNECTION_LIMIT: z.coerce.number().int().min(1).max(100).default(10),
+    DB_SSL: z
+      .enum(['true', 'false'])
+      .default('false')
+      .transform((val) => val === 'true'),
+    DB_ALLOW_PUBLIC_KEY_RETRIEVAL: z
+      .enum(['true', 'false'])
+      .optional()
+      .transform((val) => (val === undefined ? undefined : val === 'true')),
 
     JWT_ACCESS_SECRET: z
       .string()
@@ -67,6 +75,8 @@ const raw = parsed.data;
 export const env = {
   ...raw,
   COOKIE_SECURE: raw.COOKIE_SECURE ?? raw.NODE_ENV === 'production',
+  DB_ALLOW_PUBLIC_KEY_RETRIEVAL:
+    raw.DB_ALLOW_PUBLIC_KEY_RETRIEVAL ?? (!raw.DB_SSL && raw.NODE_ENV !== 'production'),
   CORS_ORIGINS: raw.CORS_ORIGIN.split(',')
     .map((origin) => origin.trim())
     .filter(Boolean),
